@@ -1,0 +1,40 @@
+.superpowers/
+.claude/
+.DS_Store
+
+# 个人开发文档 / Claude 交接入口
+CLAUDE.md
+docs/
+
+# 敏感配置
+.env
+.env.*
+!.env.example
+
+# 本地数据库 / 财务数据
+*.db
+*.sqlite
+*.sqlite3
+server/ledger.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# iOS / Xcode
+ios/VoiceLedger.xcodeproj/
+ios/build/
+DerivedData/
+*.xcuserstate
+*.xcuserdata
+xcuserdata/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# macOS
+.AppleDouble

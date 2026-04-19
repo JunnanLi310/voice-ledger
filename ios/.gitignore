@@ -1,0 +1,17 @@
+# Swift Package Manager
+.build/
+.swiftpm/
+*.xcodeproj/
+Package.resolved
+
+# macOS
+.DS_Store
+
+# Xcode（为 M2b 准备）
+*.xcworkspace/xcuserdata/
+DerivedData/
+
+# xcodegen 生成物
+VoiceLedger.xcodeproj/
+build/
+*.xcuserstate

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  FX 汇率每日 09:00 抓取。
+
+  安装：
+    1. 把本文件拷到 ~/Library/LaunchAgents/
+    2. 把下面 <string> 里的 /Users/ljn 换成你自己的 HOME
+    3. 执行：launchctl load ~/Library/LaunchAgents/com.voiceledger.fx-updater.plist
+
+  卸载：launchctl unload ~/Library/LaunchAgents/com.voiceledger.fx-updater.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.voiceledger.fx-updater</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/ljn/projects/voice-ledger/server/.venv/bin/python</string>
+        <string>-m</string>
+        <string>ledger_server.fx_updater</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/ljn/projects/voice-ledger/server</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>9</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/Users/ljn/Library/Logs/voice-ledger/fx-updater.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/ljn/Library/Logs/voice-ledger/fx-updater.err</string>
+    <key>RunAtLoad</key>
+    <true/>
+</dict>
+</plist>

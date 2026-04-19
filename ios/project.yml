@@ -1,0 +1,74 @@
+name: VoiceLedger
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  bundleIdPrefix: com.ljn
+  createIntermediateGroups: true
+  defaultConfig: Debug
+
+packages:
+  LedgerKit:
+    path: LedgerKit
+
+settings:
+  base:
+    SWIFT_VERSION: "6"
+    DEVELOPMENT_LANGUAGE: zh-Hans
+
+targets:
+  VoiceLedger:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: VoiceLedger
+    resources:
+      - path: VoiceLedger/Assets.xcassets
+        optional: true
+    dependencies:
+      - package: LedgerKit
+    info:
+      path: VoiceLedger/Info.plist
+      properties:
+        CFBundleDisplayName: 语音记账
+        UILaunchScreen:
+          UIColorName: AccentColor
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSMicrophoneUsageDescription: "录音用于语音记账——说一句话自动记一笔"
+        NSSpeechRecognitionUsageDescription: "本地语音识别把说的话转成文字，然后由家里的 Mac 解析成账目"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ljn.voiceledger
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_EMIT_LOC_STRINGS: YES
+
+  VoiceLedgerTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: VoiceLedgerTests
+    dependencies:
+      - target: VoiceLedger
+      - package: LedgerKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ljn.voiceledger.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  VoiceLedger:
+    build:
+      targets:
+        VoiceLedger: all
+        VoiceLedgerTests: [test]
+    test:
+      targets:
+        - VoiceLedgerTests
+      gatherCoverageData: false
+    run:
+      config: Debug

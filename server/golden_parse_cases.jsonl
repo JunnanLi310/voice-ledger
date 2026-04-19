@@ -1,0 +1,11 @@
+{"id": "g1", "text": "今天在星巴克花了35块支付宝", "expected": {"entries": [{"type": "expense", "amount": 35, "currency": "CNY", "account": "支付宝", "merchant": "星巴克"}]}}
+{"id": "g2", "text": "午饭用微信付了28", "expected": {"entries": [{"type": "expense", "amount": 28, "currency": "CNY", "account": "微信"}]}}
+{"id": "g3", "text": "打车15块支付宝", "expected": {"entries": [{"type": "expense", "amount": 15, "currency": "CNY", "account": "支付宝"}]}}
+{"id": "g4", "text": "工资到账15000招行", "expected": {"entries": [{"type": "income", "amount": 15000, "currency": "CNY", "account": "招行储蓄卡"}]}}
+{"id": "g5", "text": "从支付宝转5000到招行", "expected": {"entries": [{"type": "transfer", "amount": 5000, "currency": "CNY", "account": "支付宝", "counter_account": "招行储蓄卡"}]}}
+{"id": "g6", "text": "昨天晚上吃火锅 186块 微信付的", "expected": {"entries": [{"type": "expense", "amount": 186, "currency": "CNY", "account": "微信"}]}}
+{"id": "g7", "text": "老板发红包200微信", "expected": {"entries": [{"type": "income", "amount": 200, "currency": "CNY", "account": "微信"}]}}
+{"id": "g8", "text": "买了瓶矿泉水3块5支付宝", "expected": {"entries": [{"type": "expense", "amount": 3.5, "currency": "CNY", "account": "支付宝"}]}}
+{"id": "g9", "text": "房租3500 招行转账", "expected": {"entries": [{"type": "expense", "amount": 3500, "currency": "CNY", "account": "招行储蓄卡"}]}}
+{"id": "g10", "text": "充了100到支付宝", "expected": {"entries": [{"type": "transfer", "amount": 100, "currency": "CNY"}]}}
+{"id": "g11", "text": "星巴克30肯德基50支付宝", "expected": {"entries": [{"type": "expense", "amount": 30, "currency": "CNY", "account": "支付宝", "merchant": "星巴克"}, {"type": "expense", "amount": 50, "currency": "CNY", "account": "支付宝", "merchant": "肯德基"}]}}

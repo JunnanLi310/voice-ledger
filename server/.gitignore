@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+ledger.db
+ledger.db-journal
+ledger.db-wal
+ledger.db-shm
+.env
+*.log
